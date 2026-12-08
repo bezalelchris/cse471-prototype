@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#000;color:#fff;font:14px/1.45 "Courier New",Courier,monospace}
 button,input,select{font:inherit}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:8px;background:#ffeb3b;color:#000;font:13px system-ui,Arial,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:8px;background:#111;color:#aaa;border-bottom:1px solid #333;font:12px system-ui,Arial,sans-serif}
 .bar button{padding:4px 12px;border:1px solid #000;background:#fff;cursor:pointer}
 .bar label{display:flex;gap:4px;align-items:center}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;position:relative}
@@ -19,13 +19,13 @@ button,input,select{font:inherit}
 .cartbox .r{display:flex;justify-content:space-between}
 .cartbox .btns{display:flex;gap:4px;margin-top:6px}
 .cartbox button{flex:1;background:#000;color:#fff;border:1px solid #fff;cursor:pointer;padding:2px}
-.sid{position:absolute;top:4px;right:20px;background:#ffeb3b;color:#000;font:700 12px monospace;padding:2px 6px;z-index:5}
-.hide-ids .sid{display:none}
 h1{font-size:20px;margin:0 0 6px;font-weight:700}
 .muted{color:#aaa;font-size:12px}
 a,.link{color:#fff;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
 .img{background:#fff;color:#777;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center}
-/* collection */
+
+
+
 .filters{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid #555;padding:8px 10px;margin:10px 0 14px;font-size:13px}
 .filters label{display:flex;gap:5px;align-items:center;cursor:pointer}
 .filters select{background:#000;color:#fff;border:1px solid #fff;padding:2px}
@@ -36,6 +36,7 @@ a,.link{color:#fff;text-decoration:underline;background:none;border:0;padding:0;
 .tname{font-size:12px;margin-top:6px}
 .price{font-weight:700}.was{text-decoration:line-through;color:#888;margin-left:6px;font-weight:400}
 .so{color:#ff6b6b;font-size:12px}
+
 
 
 .pnav{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
@@ -65,6 +66,7 @@ table{border-collapse:collapse;width:100%}
 .others .img{height:96px;font-size:10px}
 
 
+
 .ct th{text-align:left;border-bottom:1px solid #fff;padding:6px 4px;font-size:12px}
 .ct td{border-bottom:1px solid #444;padding:8px 4px;vertical-align:middle}
 .ct select{background:#000;color:#fff;border:1px solid #fff;padding:3px}
@@ -88,9 +90,8 @@ table{border-collapse:collapse;width:100%}
 </style>
 </head>
 <body>
-<div class="bar"><b>CSE 463 prototype v1 (tested version)</b><button id="reset">Reset prototype</button><label><input type="checkbox" id="ids" checked> Show state IDs</label></div>
+<div class="bar"><b>CSE 463 prototype v1 (tested version)</b><span>Refresh the page to reset</span></div>
 <div class="wrap" id="wrap">
- <div class="sid" id="sid">S1</div>
  <aside class="side">
   <div class="logo">derschutze</div>
   <div class="cartbox"><div class="r"><span>CART</span><span>$|USD</span></div><div id="items">0 Items</div><div class="btns"><button id="gocart">cart</button><button id="goshop">shop</button></div></div>
@@ -131,7 +132,7 @@ const eta=k=>fd(biz(SHIP[k].days[0]))+' – '+fd(biz(SHIP[k].days[1]));
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2400)}
 function sid(){const v=st.view;if(v==='list')return'S1';if(v==='product')return st.sold?'S3':(st.color==='camel'?'S2':'S4');return{cart:'S5',checkout:'S6',done:'S7'}[v]}
 function render(){
- $('items').textContent=(st.cart?1:0)+' Items';$('sid').textContent=sid();
+ $('items').textContent=(st.cart?1:0)+' Items';
  $('scr').innerHTML={list:listV,product:prodV,cart:cartV,checkout:coV,done:doneV}[st.view]();
  window.scrollTo(0,0)}
 function listV(){
@@ -216,8 +217,6 @@ document.addEventListener('submit',ev=>{ev.preventDefault();st.errs=validate();
  const j=jk(st.cart.color),sh=SHIP[st.ship],f=st.form;
  st.order={no:'DS-'+(10000+Math.floor(Math.random()*90000)),name:j.name,color:st.cart.color,size:st.cart.size,ship:sh.label,eta:eta(st.ship),total:j.price+sh.cost,to:f.city+', '+f.state};
  st.cart=null;st.ship=null;st.view='done';render()});
-$('reset').addEventListener('click',()=>{init();render();toast('prototype reset')});
-$('ids').addEventListener('change',e=>document.body.classList.toggle('hide-ids',!e.target.checked));
 init();render();
 }
 </script>
