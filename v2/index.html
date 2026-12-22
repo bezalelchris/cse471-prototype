@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>derschutze prototype v1</title>
+<title>derschutze prototype v2</title>
 <style>
 
 
@@ -126,6 +126,7 @@ const init=()=>{st={view:'list',f:{stock:true,budget:false,sort:'stock'},color:'
 const $=id=>document.getElementById(id);
 const jk=id=>J.find(j=>j.id===id);
 const m=n=>'$'+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const isOut=(c,s)=>(OUT[c]||[]).includes(s);
 function biz(n){const d=new Date();while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n--}return d}
 const fd=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
@@ -175,14 +176,14 @@ function cartV(){
  <button class="main" id="tocheck">checkout</button><button class="link" data-go="list">continue shopping</button></div></div>`}
 function coV(){
  const c=st.cart,j=jk(c.color),sh=SHIP[st.ship],e=st.errs;
- return `<h1>checkout</h1><button class="link" data-go="cart">&larr; edit cart</button><form id="form" novalidate class="two"><div>${FIELDS.map(([k,l])=>`<label class="f" for="${k}">${l}</label><input class="in ${e[k]?'bad':''}" id="${k}" value="${(st.form[k]||'').replace(/[&"<]/g,'')}"><div class="err">${e[k]||''}</div>`).join('')}</div>
+ return `<h1>checkout</h1><button class="link" data-go="cart">&larr; edit cart</button><form id="form" novalidate class="two"><div>${FIELDS.map(([k,l])=>`<label class="f" for="${k}">${l}</label><input class="in ${e[k]?'bad':''}" id="${k}" value="${esc(st.form[k]||'')}"><div class="err">${e[k]||''}</div>`).join('')}</div>
  <div><div class="box"><b>Order review</b><p>${j.name}<br>color: ${c.color} &middot; size: ${c.size}<br>${m(j.price)}</p>
  <b>Shipping</b>${shipOpts(j)}
  <div class="sum"><div><span>Subtotal</span><span>${m(j.price)}</span></div><div><span>Shipping</span><span>${m(sh.cost)}</span></div><div class="tot"><span>Total</span><span>${m(j.price+sh.cost)}</span></div></div>
  <button class="main" type="submit">place order</button></div></div></form>`}
 function doneV(){const o=st.order;
  return `<div class="done"><div class="check">&#10003;</div><h1>Order placed</h1><p>Not shipped yet. A shipping email follows when it leaves the warehouse.</p>
- <div class="box sum"><div><b>Order #${o.no}</b></div><p>${o.name}<br>color: ${o.color} &middot; size: ${o.size}<br>${o.ship} shipping &middot; estimated arrival ${o.eta}<br>ship to: ${o.to}</p><div class="tot"><span>Total paid</span><span>${m(o.total)}</span></div></div>
+ <div class="box sum"><div><b>Order #${o.no}</b></div><p>${o.name}<br>color: ${o.color} &middot; size: ${o.size}<br>${o.ship} shipping &middot; estimated arrival ${o.eta}<br>ship to: ${esc(o.to)}</p><div class="tot"><span>Total paid</span><span>${m(o.total)}</span></div></div>
  <button class="main" data-go="list">keep shopping</button></div>`}
 function validate(){const e={},f=st.form;
  FIELDS.forEach(([k,l])=>{if(!(f[k]||'').trim())e[k]=l+' is required'});
